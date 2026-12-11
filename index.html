@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 Days For Eca ♡</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fff1f6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px 14px;
+ background:#fff1f6;
+ font-family:'Segoe UI',sans-serif;
+ color:#63364a;
+}
+.container{max-width:480px;margin:auto}
+.card{
+ background:#fff;
+ border:1px solid #f3d2e0;
+ border-radius:20px;
+ padding:18px;
+ margin-bottom:16px;
+}
+.hero{
+ background:linear-gradient(140deg,#f5c9dc,#fff0f6);
+ text-align:center;
+ padding:30px 18px;
+ border-radius:23px;
+ margin-bottom:16px;
+}
+.hero h1{font-size:32px;margin:10px 0;color:#a34470}
+.hero p{font-size:14px;line-height:1.7}
+.small{font-size:12px;color:#a4778b}
+h2{font-size:19px;color:#a34470}
+.progress{
+ height:10px;
+ background:#f6dce7;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress div{
+ height:100%;
+ width:0;
+ background:#dc7fa5;
+ transition:.3s;
+}
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:8px;
+}
+.day{
+ padding:10px 3px;
+ border:1px solid #f0d2df;
+ border-radius:12px;
+ background:#fff8fb;
+ color:#844b65;
+ cursor:pointer;
+}
+.day.active{background:#f5d0e0;border:2px solid #d77fa2}
+.day.done{background:#fce8f0}
+.habit{
+ display:flex;
+ gap:11px;
+ align-items:flex-start;
+ padding:13px;
+ background:#fff8fb;
+ border:1px solid #f3dce6;
+ border-radius:12px;
+ margin-top:9px;
+ font-size:14px;
+ line-height:1.5;
+}
+.habit input{
+ width:19px;
+ height:19px;
+ accent-color:#d8759c;
+ flex-shrink:0;
+}
+.habit span{flex:1}
+.habit input:checked+span{
+ color:#a77e90;
+}
+.quote{
+ background:#fff0f5;
+ border-radius:13px;
+ padding:13px;
+ font-style:italic;
+ color:#a34470;
+ font-size:14px;
+ line-height:1.6;
+}
+.reminder{
+ background:#fff0f5;
+ border:1px solid #efc5d7;
+ border-radius:18px;
+ padding:18px;
+ color:#492333;
+}
+.reminder-header{
+ background:#f9dce9;
+ border-radius:13px;
+ padding:16px 10px;
+ text-align:center;
+ margin-bottom:18px;
+}
+.reminder-header h2{
+ color:#762d4c;
+ font-size:21px;
+ margin:0 0 7px;
+}
+.reminder-header span{
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+.reminder-content p{
+ font-size:15px;
+ line-height:1.8;
+ margin-bottom:15px;
+ color:#492333;
+}
+.reminder-footer{
+ border-top:1px solid #e9b8cd;
+ padding-top:15px;
+ text-align:center;
+}
+.reminder-footer h3{color:#a63d6a}
+.reminder-footer span{font-size:12px;font-style:italic}
+.nav{display:flex;gap:10px;margin-top:15px}
+button{
+ font-family:inherit;
+}
+.nav button{
+ flex:1;
+ border:0;
+ border-radius:12px;
+ padding:13px;
+ background:#d8759c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.nav button:first-child{background:#f3d5e2;color:#85445f}
+.center{text-align:center}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="hero">
+ <div>🎀 A SPECIAL LITTLE CHALLENGE</div>
+ <h1>30 Days<br>For Eca ♡</h1>
+ <p>
+  A little reminder to take care of yourself,
+  one day at a time.
+ </p>
+ <strong>12 DECEMBER 2026 — 10 JANUARY 2027</strong>
+ <p><i>You deserve to feel healthy, happy, and loved.</i></p>
+</div>
+
+<div class="card">
+ <strong>Your progress ♡</strong>
+ <span id="percent" style="float:right">0%</span>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="small" id="progressText">0 of 30 days completed</div>
+</div>
+
+<div class="card">
+ <h2>Your calendar ♡</h2>
+ <div class="calendar" id="calendar"></div>
+</div>
+
+<div class="card">
+ <div class="small" id="date"></div>
+ <h2 id="dayTitle">Day 01 ♡</h2>
+ <div class="quote" id="quote"></div>
+
+ <h3>Today's checklist</h3>
+ <p class="small">centang kebiasaan yang berhasil kamu lakukan hari ini.</p>
+
+ <div id="checklist"></div>
+ <p class="small" id="dailyProgress"></p>
+
+ <div class="nav">
+  <button onclick="changeDay(-1)">← Previous</button>
+  <button onclick="changeDay(1)">Next day →</button>
+ </div>
+</div>
+  
+<div id="sendSection" style="
+ background:#fff0f5;
+ border:1px solid #efc5d7;
+ border-radius:15px;
+ padding:15px;
+ margin-top:15px;
+ text-align:center;
+">
+  <h3 style="color:#a34470">
+    Daily Report for Faiq ♡
+  </h3>
+
+  <p style="font-size:13px;color:#85445f;line-height:1.6">
+    Kirim laporan kebiasaan hari ini ke Faiq.
+    Semua checklist akan dicatat sesuai kondisi
+    sebenarnya.
+  </p>
+
+  <button onclick="sendReport()" style="
+   width:100%;
+   padding:13px;
+   border:0;
+   border-radius:12px;
+   background:#d8759c;
+   color:white;
+   font-weight:bold;
+   cursor:pointer;
+  ">
+    ♡ Kirim ke Faiq
+  </button>
+
+  <p id="sendStatus" style="
+   font-size:12px;
+   color:#a34470;
+   margin-top:12px;
+  ">Belum dikirim</p>
+
+  <button id="confirmSent" onclick="confirmReport()" style="
+   display:none;
+   width:100%;
+   padding:12px;
+   border:0;
+   border-radius:12px;
+   background:#f2d5e2;
+   color:#85445f;
+   font-weight:bold;
+   margin-top:8px;
+  ">
+    Sudah dikirim ✓
+  </button>
+</div>
+
+
+<div class="reminder">
+ <div class="reminder-header">
+  <h2>A little reminder for you ♡</h2>
+  <span>PLEASE READ THIS, ECA</span>
+ </div>
+
+ <div class="reminder-content">
+  <p>sayangggkuuu cintakuu duniakuuu my cintaaaa my kiamatkuuuuu, challenge ini <b>bukan kewajiban</b> yang harus kamu penuhi setiap hari yaaaaaahh </p>
+
+  <p>tubuhmu tetap butuh karbohidrat dan gula sebagai sumber energi. nasi, roti, mie, buah, dan makanan manis tetap boleh kamu nikmati yaaaa</p>
+
+  <p>kamu ga perlu menghindari makanan tertentu sepenuhnya. cukup belajar membangun pola makan yang seimbang dan mencukupi kebutuhan tubuh ajaa yaaaa caaaa</p>
+
+  <p>kalau ada checklist yang terlewat, gapapaa kokk. jangan melewatkan makan atau merasa bersalah karena menikmati makanan kesukaanmu yaaa cintaaaa.</p>
+ </div>
+
+ <div class="reminder-footer">
+  <h3>Your health comes first, always.</h3>
+  <span>made with love, just for you ♡</span>
+ </div>
+</div>
+
+<p class="center small">Made with love, just for Eca ♡</p>
+
+</div>
+
+<script>
+
+const habits=[
+ "Minum air cukup seharian (7–8 gelas)",
+ "Makan obat sesuai anjuran dokter",
+ "Makan rendah garam & hindari makanan instan/asin",
+ "Tidak makan mi instan",
+ "Makan sayur dan buah",
+ "Tidur cukup 7–8 jam",
+ "Olahraga ringan 20–30 menit",
+ "Menikmati makanan manis secukupnya tanpa berlebihan"
+];
+
+
+const quotes=[
+ "Small steps still count. Be proud of yourself.",
+ "You deserve kindness, especially from yourself.",
+ "Progress is better than perfection.",
+ "Take care of your body. It carries you every day.",
+ "You are doing enough. Keep going gently.",
+ "Every day is another chance to care for yourself."
+];
+
+let current=0;
+let data={};
+
+try{
+ data=JSON.parse(localStorage.getItem("eca30")||"{}");
+}catch(e){}
+
+function save(){
+ localStorage.setItem("eca30",JSON.stringify(data));
+}
+
+function getDate(i){
+ const d=new Date(2026,11,12+i);
+ return d.toLocaleDateString("id-ID",{
+  day:"numeric",month:"long",year:"numeric"
+ });
+}
+
+function render(){
+ const calendar=document.getElementById("calendar");
+ calendar.innerHTML="";
+
+ for(let i=0;i<30;i++){
+  const btn=document.createElement("button");
+  btn.className="day";
+  if(i===current)btn.classList.add("active");
+  if(data[i]?.every(Boolean))btn.classList.add("done");
+
+  btn.innerHTML=`DAY<br><b>${i+1}</b><br>${data[i]?.every(Boolean)?"♥":"♡"}`;
+  btn.onclick=()=>{current=i;render()};
+  calendar.appendChild(btn);
+ }
+
+ document.getElementById("date").textContent=getDate(current);
+ document.getElementById("dayTitle").textContent=
+  "Day "+String(current+1).padStart(2,"0")+" ♡";
+
+ document.getElementById("quote").textContent=
+  quotes[current%quotes.length];
+
+ const list=document.getElementById("checklist");
+ list.innerHTML="";
+
+ habits.forEach((habit,j)=>{
+  const label=document.createElement("label");
+  label.className="habit";
+
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.checked=!!data[current]?.[j];
+
+  const span=document.createElement("span");
+  span.textContent=habit;
+
+  checkbox.onchange=()=>{
+   if(!data[current])data[current]=Array(8).fill(false);
+   data[current][j]=checkbox.checked;
+   save();
+   render();
+  };
+
+  label.append(checkbox,span);
+  list.appendChild(label);
+ });
+
+ const checked=(data[current]||[]).filter(Boolean).length;
+ document.getElementById("dailyProgress").textContent=
+  checked+" of 8 habits checked";
+
+ const total=Object.values(data).reduce(
+  (sum,arr)=>sum+arr.filter(Boolean).length,0
+ );
+
+ const completed=Object.values(data).filter(
+  arr=>arr.length===8&&arr.every(Boolean)
+ ).length;
+
+ const percentage=Math.round(total/240*100);
+
+ document.getElementById("percent").textContent=percentage+"%";
+ document.getElementById("bar").style.width=percentage+"%";
+ document.getElementById("progressText").textContent=
+  completed+" of 30 days fully checked";
+}
+
+
+function changeDay(amount) {
+
+ if (amount > 0 && !sent[current]) {
+  alert(
+   "Kirim laporan hari ini ke Faiq terlebih dahulu yaa ♡"
+  );
+  return;
+ }
+
+ current = Math.max(
+  0,
+  Math.min(29, current + amount)
+ );
+
+ render();
+}
+
+  
+let sent = {};
+
+try {
+ sent = JSON.parse(
+  localStorage.getItem("eca30sent") || "{}"
+ );
+} catch(e) {
+ sent = {};
+}
+
+function sendReport() {
+ const dateText = getDate(current);
+
+ let message =
+  "♡ DAILY REPORT FOR FAIQ ♡\n\n" +
+  "Nama: Eca\n" +
+  "Hari: Day " + (current + 1) + "\n" +
+  "Tanggal: " + dateText + "\n\n" +
+  "DAILY CHECKLIST:\n\n";
+
+ habits.forEach((habit, i) => {
+  const done = !!data[current]?.[i];
+
+  message +=
+   (i + 1) + ". " + habit + "\n" +
+   "Status: " +
+   (done ? "Terselesaikan ✓" : "Belum terselesaikan") +
+   "\n\n";
+ });
+
+ message +=
+  "Terima kasih sudah menemani perjalanan sehatku ♡\n" +
+  "Made with love for Faiq.";
+
+ const phone = "6283893988857";
+
+ const url =
+  "https://wa.me/" + phone +
+  "?text=" + encodeURIComponent(message);
+
+ window.open(url, "_blank");
+
+ document.getElementById("sendStatus").textContent =
+  "WhatsApp telah dibuka. Silakan kirim laporannya.";
+
+ document.getElementById("confirmSent").style.display =
+  "block";
+}
+
+function confirmReport() {
+ sent[current] = true;
+
+ localStorage.setItem(
+  "eca30sent",
+  JSON.stringify(sent)
+ );
+
+ document.getElementById("sendStatus").textContent =
+  "Laporan dikonfirmasi sudah dikirim ♡";
+
+ document.getElementById("confirmSent").style.display =
+  "none";
+
+ render();
+}
+
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+  </script>
+</body>
+</html>
